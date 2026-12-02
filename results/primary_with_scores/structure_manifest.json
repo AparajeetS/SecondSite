@@ -1,0 +1,477 @@
+{
+  "source": "ProteinGym v1.3 supplied AlphaFold2 predicted reference",
+  "structure_type": "predicted_AlphaFold2",
+  "new_inference": false,
+  "source_url": "https://marks.hms.harvard.edu/proteingym/ProteinGym_v1.3/ProteinGym_AF2_structures.zip",
+  "archive_member": "ProteinGym_AF2_structures/SPG1_STRSG.pdb",
+  "source_archive_sha256": "ed8611bf12cfb840ea1c2561be36254901008610a49b1be475e917b6c5d6d56a",
+  "structure_sha256": "91a324a521fde27e12757516606a349d6f7ab37b7249fdeecb3716667a4b8bb6",
+  "structure_bytes": 543032,
+  "reference_file": "SPG1_STRSG.pdb",
+  "full_reference_residues": 448,
+  "assay_domain_residues": 55,
+  "assay_sequence": "QYKLILNGKTLKGETTTEAVDAATAEKVFKQYANDNGVDGEWTYDDATKTFTVTE",
+  "mapped_structure_sequence": "QYKLILNGKTLKGETTTEAVDAATAEKVFKQYANDNGVDGEWTYDDATKTFTVTE",
+  "sequence_match": "exact",
+  "sequence_mismatches": [],
+  "mapping": [
+    {
+      "assay_site": 2,
+      "assay_aa": "Q",
+      "source_chain": "A",
+      "source_residue": 228,
+      "source_aa": "Q",
+      "plddt": 88.65
+    },
+    {
+      "assay_site": 3,
+      "assay_aa": "Y",
+      "source_chain": "A",
+      "source_residue": 229,
+      "source_aa": "Y",
+      "plddt": 91.42
+    },
+    {
+      "assay_site": 4,
+      "assay_aa": "K",
+      "source_chain": "A",
+      "source_residue": 230,
+      "source_aa": "K",
+      "plddt": 90.43
+    },
+    {
+      "assay_site": 5,
+      "assay_aa": "L",
+      "source_chain": "A",
+      "source_residue": 231,
+      "source_aa": "L",
+      "plddt": 90.83
+    },
+    {
+      "assay_site": 6,
+      "assay_aa": "I",
+      "source_chain": "A",
+      "source_residue": 232,
+      "source_aa": "I",
+      "plddt": 87.37
+    },
+    {
+      "assay_site": 7,
+      "assay_aa": "L",
+      "source_chain": "A",
+      "source_residue": 233,
+      "source_aa": "L",
+      "plddt": 85.41
+    },
+    {
+      "assay_site": 8,
+      "assay_aa": "N",
+      "source_chain": "A",
+      "source_residue": 234,
+      "source_aa": "N",
+      "plddt": 75.83
+    },
+    {
+      "assay_site": 9,
+      "assay_aa": "G",
+      "source_chain": "A",
+      "source_residue": 235,
+      "source_aa": "G",
+      "plddt": 68.37
+    },
+    {
+      "assay_site": 10,
+      "assay_aa": "K",
+      "source_chain": "A",
+      "source_residue": 236,
+      "source_aa": "K",
+      "plddt": 65.16
+    },
+    {
+      "assay_site": 11,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 237,
+      "source_aa": "T",
+      "plddt": 61.9
+    },
+    {
+      "assay_site": 12,
+      "assay_aa": "L",
+      "source_chain": "A",
+      "source_residue": 238,
+      "source_aa": "L",
+      "plddt": 66.35
+    },
+    {
+      "assay_site": 13,
+      "assay_aa": "K",
+      "source_chain": "A",
+      "source_residue": 239,
+      "source_aa": "K",
+      "plddt": 77.52
+    },
+    {
+      "assay_site": 14,
+      "assay_aa": "G",
+      "source_chain": "A",
+      "source_residue": 240,
+      "source_aa": "G",
+      "plddt": 78.28
+    },
+    {
+      "assay_site": 15,
+      "assay_aa": "E",
+      "source_chain": "A",
+      "source_residue": 241,
+      "source_aa": "E",
+      "plddt": 86.06
+    },
+    {
+      "assay_site": 16,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 242,
+      "source_aa": "T",
+      "plddt": 84.41
+    },
+    {
+      "assay_site": 17,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 243,
+      "source_aa": "T",
+      "plddt": 89.07
+    },
+    {
+      "assay_site": 18,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 244,
+      "source_aa": "T",
+      "plddt": 87.23
+    },
+    {
+      "assay_site": 19,
+      "assay_aa": "E",
+      "source_chain": "A",
+      "source_residue": 245,
+      "source_aa": "E",
+      "plddt": 87.27
+    },
+    {
+      "assay_site": 20,
+      "assay_aa": "A",
+      "source_chain": "A",
+      "source_residue": 246,
+      "source_aa": "A",
+      "plddt": 86.18
+    },
+    {
+      "assay_site": 21,
+      "assay_aa": "V",
+      "source_chain": "A",
+      "source_residue": 247,
+      "source_aa": "V",
+      "plddt": 84.03
+    },
+    {
+      "assay_site": 22,
+      "assay_aa": "D",
+      "source_chain": "A",
+      "source_residue": 248,
+      "source_aa": "D",
+      "plddt": 86.46
+    },
+    {
+      "assay_site": 23,
+      "assay_aa": "A",
+      "source_chain": "A",
+      "source_residue": 249,
+      "source_aa": "A",
+      "plddt": 88.56
+    },
+    {
+      "assay_site": 24,
+      "assay_aa": "A",
+      "source_chain": "A",
+      "source_residue": 250,
+      "source_aa": "A",
+      "plddt": 89.22
+    },
+    {
+      "assay_site": 25,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 251,
+      "source_aa": "T",
+      "plddt": 87.85
+    },
+    {
+      "assay_site": 26,
+      "assay_aa": "A",
+      "source_chain": "A",
+      "source_residue": 252,
+      "source_aa": "A",
+      "plddt": 90.24
+    },
+    {
+      "assay_site": 27,
+      "assay_aa": "E",
+      "source_chain": "A",
+      "source_residue": 253,
+      "source_aa": "E",
+      "plddt": 90.65
+    },
+    {
+      "assay_site": 28,
+      "assay_aa": "K",
+      "source_chain": "A",
+      "source_residue": 254,
+      "source_aa": "K",
+      "plddt": 91.8
+    },
+    {
+      "assay_site": 29,
+      "assay_aa": "V",
+      "source_chain": "A",
+      "source_residue": 255,
+      "source_aa": "V",
+      "plddt": 89.84
+    },
+    {
+      "assay_site": 30,
+      "assay_aa": "F",
+      "source_chain": "A",
+      "source_residue": 256,
+      "source_aa": "F",
+      "plddt": 92.97
+    },
+    {
+      "assay_site": 31,
+      "assay_aa": "K",
+      "source_chain": "A",
+      "source_residue": 257,
+      "source_aa": "K",
+      "plddt": 89.41
+    },
+    {
+      "assay_site": 32,
+      "assay_aa": "Q",
+      "source_chain": "A",
+      "source_residue": 258,
+      "source_aa": "Q",
+      "plddt": 90.06
+    },
+    {
+      "assay_site": 33,
+      "assay_aa": "Y",
+      "source_chain": "A",
+      "source_residue": 259,
+      "source_aa": "Y",
+      "plddt": 87.66
+    },
+    {
+      "assay_site": 34,
+      "assay_aa": "A",
+      "source_chain": "A",
+      "source_residue": 260,
+      "source_aa": "A",
+      "plddt": 85.8
+    },
+    {
+      "assay_site": 35,
+      "assay_aa": "N",
+      "source_chain": "A",
+      "source_residue": 261,
+      "source_aa": "N",
+      "plddt": 85.65
+    },
+    {
+      "assay_site": 36,
+      "assay_aa": "D",
+      "source_chain": "A",
+      "source_residue": 262,
+      "source_aa": "D",
+      "plddt": 86.23
+    },
+    {
+      "assay_site": 37,
+      "assay_aa": "N",
+      "source_chain": "A",
+      "source_residue": 263,
+      "source_aa": "N",
+      "plddt": 81.67
+    },
+    {
+      "assay_site": 38,
+      "assay_aa": "G",
+      "source_chain": "A",
+      "source_residue": 264,
+      "source_aa": "G",
+      "plddt": 77.48
+    },
+    {
+      "assay_site": 39,
+      "assay_aa": "V",
+      "source_chain": "A",
+      "source_residue": 265,
+      "source_aa": "V",
+      "plddt": 74.44
+    },
+    {
+      "assay_site": 40,
+      "assay_aa": "D",
+      "source_chain": "A",
+      "source_residue": 266,
+      "source_aa": "D",
+      "plddt": 74.71
+    },
+    {
+      "assay_site": 41,
+      "assay_aa": "G",
+      "source_chain": "A",
+      "source_residue": 267,
+      "source_aa": "G",
+      "plddt": 80.1
+    },
+    {
+      "assay_site": 42,
+      "assay_aa": "E",
+      "source_chain": "A",
+      "source_residue": 268,
+      "source_aa": "E",
+      "plddt": 83.54
+    },
+    {
+      "assay_site": 43,
+      "assay_aa": "W",
+      "source_chain": "A",
+      "source_residue": 269,
+      "source_aa": "W",
+      "plddt": 90.11
+    },
+    {
+      "assay_site": 44,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 270,
+      "source_aa": "T",
+      "plddt": 90.26
+    },
+    {
+      "assay_site": 45,
+      "assay_aa": "Y",
+      "source_chain": "A",
+      "source_residue": 271,
+      "source_aa": "Y",
+      "plddt": 92.35
+    },
+    {
+      "assay_site": 46,
+      "assay_aa": "D",
+      "source_chain": "A",
+      "source_residue": 272,
+      "source_aa": "D",
+      "plddt": 91.08
+    },
+    {
+      "assay_site": 47,
+      "assay_aa": "D",
+      "source_chain": "A",
+      "source_residue": 273,
+      "source_aa": "D",
+      "plddt": 89.67
+    },
+    {
+      "assay_site": 48,
+      "assay_aa": "A",
+      "source_chain": "A",
+      "source_residue": 274,
+      "source_aa": "A",
+      "plddt": 89.09
+    },
+    {
+      "assay_site": 49,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 275,
+      "source_aa": "T",
+      "plddt": 89.05
+    },
+    {
+      "assay_site": 50,
+      "assay_aa": "K",
+      "source_chain": "A",
+      "source_residue": 276,
+      "source_aa": "K",
+      "plddt": 91.14
+    },
+    {
+      "assay_site": 51,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 277,
+      "source_aa": "T",
+      "plddt": 90.91
+    },
+    {
+      "assay_site": 52,
+      "assay_aa": "F",
+      "source_chain": "A",
+      "source_residue": 278,
+      "source_aa": "F",
+      "plddt": 92.56
+    },
+    {
+      "assay_site": 53,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 279,
+      "source_aa": "T",
+      "plddt": 88.22
+    },
+    {
+      "assay_site": 54,
+      "assay_aa": "V",
+      "source_chain": "A",
+      "source_residue": 280,
+      "source_aa": "V",
+      "plddt": 87.18
+    },
+    {
+      "assay_site": 55,
+      "assay_aa": "T",
+      "source_chain": "A",
+      "source_residue": 281,
+      "source_aa": "T",
+      "plddt": 80.27
+    },
+    {
+      "assay_site": 56,
+      "assay_aa": "E",
+      "source_chain": "A",
+      "source_residue": 282,
+      "source_aa": "E",
+      "plddt": 71.77
+    }
+  ],
+  "geometry_scope": "isolated 55-residue assay domain; other protein G domains excluded",
+  "contact_definition": "CA distance <= 8 angstrom, excluding self; includes sequence neighbours",
+  "contact_threshold_A": 8.0,
+  "graph_distance_definition": "shortest number of edges in the isolated-domain contact graph",
+  "degree_definition": "number of other assay-domain CA atoms within 8 angstrom",
+  "exposure_definition": "1 / (1 + number of other assay-domain CA atoms within 10 angstrom)",
+  "exposure_is_sasa": false,
+  "plddt_definition": "AlphaFold confidence in the PDB B-factor column; not experimental temperature factors",
+  "training_exposure": "unknown; no claim of a structure-prediction holdout",
+  "experimental_endpoint": "measured IgG-binding enrichment; structure is a covariate, not a binding label",
+  "limitations": [
+    "Reference geometry is a single predicted full-protein conformation cropped to the assay domain.",
+    "Static CA geometry does not demonstrate mutation mechanisms, binding, stability, or rescue.",
+    "Exposure is a CA neighbour-count proxy, not solvent-accessible surface area.",
+    "No PAE is supplied with this archived PDB; inter-residue uncertainty is not modeled."
+  ],
+  "feature_pairs": 1485,
+  "generated_utc": "2026-11-23T06:46:13.482665+00:00"
+}

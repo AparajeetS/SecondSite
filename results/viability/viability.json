@@ -1,0 +1,14 @@
+{
+  "min_input_count": 20.0,
+  "damage_threshold": 0.25,
+  "rescue_threshold": 0.5,
+  "valid_pairs": 520316.0,
+  "eligible_damaged_parents": 351.0,
+  "parents_with_rescue": 190.0,
+  "parents_with_count_supported_rescue": 179.0,
+  "rescue_upper_bound": 0.5413105413105413,
+  "rescuing_oriented_pairs": 3910.0,
+  "both_harmful_rescue_pairs": 21.0,
+  "status": "data viable",
+  "interpretation": "Published binding selection, retrospective rescue; threshold recovery does not by itself establish epistasis or mechanism."
+}

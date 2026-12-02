@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "secondsite"
+version = "0.1.0"
+description = "Experimentally scored, structure-informed second-site mutation rescue benchmark"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scipy>=1.10", "scikit-learn>=1.3", "matplotlib>=3.7", "openpyxl>=3.1"]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+notebook = ["nbformat>=5.10", "nbclient>=0.10", "ipykernel>=6"]
+protein_lm = ["torch>=2.2", "transformers>=4.40"]
+
+[project.scripts]
+secondsite = "secondsite.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["secondsite*"]
+
+[tool.setuptools.package-data]
+secondsite = ["resources/*.pdb"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

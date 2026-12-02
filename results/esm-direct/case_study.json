@@ -1,0 +1,22 @@
+{
+  "selection_rule": "The only unordered pair with a top-five strict-subgroup hit for direct context-shift or symmetric-interaction scoring",
+  "mutations": [
+    "G9L",
+    "L12G"
+  ],
+  "single_fitness": [
+    0.196,
+    0.179
+  ],
+  "double_fitness": 0.5287900834151075,
+  "input_count": 6682,
+  "selected_count": 6108,
+  "fitness_count_lower95": 0.5107334837311052,
+  "uncertainty_limit": "Poisson count approximation, excluding biological replication and single-effect uncertainty",
+  "reference_ca_distance_A": 4.859765632209027,
+  "reference_plddt": [
+    68.37,
+    66.35
+  ],
+  "interpretation": "Retrospective recovery of one published assay pair, not new experimental discovery or a demonstrated molecular mechanism"
+}

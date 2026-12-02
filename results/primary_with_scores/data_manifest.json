@@ -1,0 +1,21 @@
+{
+  "cache_schema_version": 2,
+  "sequence": "QYKLILNGKTLKGETTTEAVDAATAEKVFKQYANDNGVDGEWTYDDATKTFTVTE",
+  "sequence_length": 55,
+  "assay_sites": [
+    2,
+    56
+  ],
+  "raw_pairs": 535917,
+  "single_mutations": 1045,
+  "wt_input_count": 1759616.0,
+  "wt_selected_count": 3041819.0,
+  "wt_enrichment_pseudocount1": 1.7286830031762594,
+  "raw_sha256": "6ace03dfe5f50bff9ea0224099f6927622dfe439852519e1d39f59695c676453",
+  "minimum_single_input_count": 2977,
+  "fitness_definition": "(selected+1)/(input+1) normalized by WT (selected+1)/(input+1)",
+  "single_fitness_definition": "Supplied experimental Mut1 Fitness/Mut2 Fitness; no imputation",
+  "uncertainty": "Poisson count approximation; excludes biological replication and single-fitness uncertainty",
+  "source": "https://raw.githubusercontent.com/jbkinney/mavenn/master/mavenn/examples/datasets/raw/gb1_raw.xlsx",
+  "documentation": "https://mavenn.readthedocs.io/en/latest/datasets/dataset_gb1.html"
+}

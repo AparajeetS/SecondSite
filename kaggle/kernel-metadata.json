@@ -1,0 +1,14 @@
+{
+  "id": "aparajeetshadangi/secondsite-gb1-rescue-esm150m",
+  "title": "SecondSite GB1 Rescue ESM150M",
+  "code_file": "secondsite_gpu.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaL4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+.venv/
+data/raw/
+data/processed/
+data/lm/
+data/esm/
+data/structure/
+build/
+results/**/candidate_scores.csv.gz
+results/full/
