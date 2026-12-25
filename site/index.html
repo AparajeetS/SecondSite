@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SecondSite v2.1 — Zero-Shot Compensatory Protein Rescue</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
+</head>
+<body>
+
+<!-- FULL-BLEED INTERACTIVE 3D MOLECULAR THEATER -->
+<section class="theater" id="theater">
+  <canvas id="theater-canvas"></canvas>
+  <div class="pin-layer" id="pin-layer"></div>
+
+  <header class="hud-top">
+    <div class="hud-brand">
+      <span class="hud-brand-name">SecondSite</span>
+      <span class="hud-brand-meta">v2.1 · Team Annex · Biotech Hackathon 2026</span>
+    </div>
+    <nav class="hud-nav">
+      <a href="#geometry">3D Geometry</a>
+      <a href="#benchmarks">104-Protein Data</a>
+      <a href="#ledger">Clinical &amp; Evolution</a>
+      <a href="#run">CLI / Code</a>
+      <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+  </header>
+
+  <div class="hud-left">
+    <h1>Compensatory rescue in real 3D atomic space.</h1>
+    <p>
+      Given a damaging missense lesion, SecondSite finds a second substitution elsewhere in the same protein that restores folding or local pocket geometry—using zero wet-lab mutational scans.
+    </p>
+    <div class="sim-controls">
+      <button class="sim-btn active-rescue" id="btn-state-rescue">● Rescued State</button>
+      <button class="sim-btn" id="btn-state-broken">Broken Lesion</button>
+      <button class="sim-btn" id="btn-cam-pocket">Dive Into Pocket</button>
+      <button class="sim-btn" id="btn-toggle-spin">Pause Spin</button>
+    </div>
+  </div>
+
+  <aside class="hud-right">
+    <div class="hud-right-head">
+      <span class="hud-protein-name" id="hud-protein">Human p53 DNA-Binding Domain</span>
+      <span class="hud-uniprot" id="hud-uniprot">P04637</span>
+    </div>
+    <div class="hud-status-line is-rescued" id="hud-status"></div>
+    <p class="hud-blurb" id="hud-blurb"></p>
+    <div class="hud-legend">
+      <span><i class="dot" style="background:#e54834"></i>Lesion</span>
+      <span><i class="dot" style="background:#10a396"></i>2nd-Site Rescue</span>
+      <span><i class="dot" style="background:#d99726"></i>Locked Guardrail</span>
+    </div>
+  </aside>
+
+  <div class="hud-dock" id="protein-dock">
+    <button class="dock-item active" data-key="tp53_r249s">
+      <span class="dock-code">TP53 · R249S → H168R</span>
+      <span class="dock-sub">3.42 Å pocket mimic · #3 / 3,553</span>
+    </button>
+    <button class="dock-item" data-key="gb1_g41l">
+      <span class="dock-code">GB1 · G41L → V54G</span>
+      <span class="dock-sub">3.64 Å clash relief · #1 / 829</span>
+    </button>
+    <button class="dock-item" data-key="sod1_e101k">
+      <span class="dock-code">SOD1 · E101K → K24E</span>
+      <span class="dock-sub">7.70 Å ALS charge flip · q = 0.0013</span>
+    </button>
+    <button class="dock-item" data-key="tem1_g238s">
+      <span class="dock-code">TEM-1 · G238S → M182T</span>
+      <span class="dock-sub">15.5 Å global buffer · #1 / 4,807</span>
+    </button>
+  </div>
+</section>
+
+<!-- SPREAD 1: THE GEOMETRY INSIGHT + INTERACTIVE 3D Cα vs SIDECHAIN LAB -->
+<section class="band" id="geometry">
+  <div class="container spread">
+    <div>
+      <h2 class="mono-h2">Why our first model scored 0/11—and what fixed it.</h2>
+      <p class="prose">
+        In SecondSite v0.1, we trained gradient-boosted trees on ESM-2-150M embeddings and AlphaFold Cα distances across 520,316 GB1 double mutants. It matched single-mutant additivity on global rescues (48.1% Top-5), but collapsed to <strong>0/11 (0.0%)</strong> whenever both single mutations were individually harmful.
+      </p>
+      <p class="prose">
+        Two physical bugs caused the failure: <strong>global-epistasis target swamping</strong> (models spend all capacity re-learning universal stabilizers) and <strong>Cα blindness</strong> (two residues 6.5 Å apart on adjacent β-strands look identical at the backbone level whether their sidechains collide in the core or point 180° away into solvent).
+      </p>
+      <p class="prose">
+        SecondSite v2.1 splits the physics into <strong>Track 1</strong> (full-chain soluble ProteinMPNN global stability) and <strong>Track 2</strong> (strictly non-covalent sidechain heavy-atom steric/electrostatic complementation + bidirectional 3D conditional coupling), under automatic UniProt active-site, metal-ligand, and dimer-interface guardrails.
+      </p>
+
+      <div class="delta-strip">
+        <div>
+          <div class="delta-num bad">0 / 11</div>
+          <div class="delta-cap">v0.1 ESM-2-150M + Cα GBDT on strict mutual-harm GB1 (with wet-lab DMS labels)</div>
+        </div>
+        <div>
+          <div class="delta-num good">6 / 11</div>
+          <div class="delta-cap">v2.1 All-Atom Physics Rank #1 (54.5% Hit@1, 63.6% Top-10) using zero DMS labels</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- INTERACTIVE 3D Cα vs SIDECHAIN MINI-LAB -->
+    <div class="minilab">
+      <div class="minilab-bar">
+        <span class="minilab-title">INTERACTIVE 3D · DRAG TO ROTATE β-SHEET</span>
+        <div class="minilab-toggles">
+          <button class="mini-btn active" id="ca-facing">Facing Core (3.64 Å)</button>
+          <button class="mini-btn" id="ca-opposite">Opposite Faces (180°)</button>
+        </div>
+      </div>
+      <canvas id="ca-canvas"></canvas>
+      <div class="minilab-foot">
+        <span id="ca-dist-readout">Cα–Cα: 6.5 Å · Sidechain d_sc: 3.64 Å → REAL POCKET CONTACT</span>
+        <span id="ca-verdict" style="color:#5eead4">Accepted by Track 2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD 2: 104-PROTEIN OUT-OF-CLUSTER BENCHMARK -->
+<section class="band band-tint" id="benchmarks">
+  <div class="container">
+    <div class="bench-head">
+      <div>
+        <h2 class="mono-h2" style="margin-bottom:8px">104 deduplicated proteins, 47 homology clusters.</h2>
+        <p class="prose" style="margin:0">
+          Evaluated across Tsuboyama MegaScale (90 domains), ProteinGym v1.3 (13 domains), and GB1 (held out as the calibration cluster).
+        </p>
+      </div>
+      <div class="tab-strip" id="bench-tabs">
+        <button class="tab-line active" data-bench="gb1_mutual_harm">GB1 Mutual-Harm</button>
+        <button class="tab-line" data-bench="ood_all_hit1">104-Protein OOD Hit@1</button>
+        <button class="tab-line" data-bench="ood_multisite_hit5">Multi-Site 3D Hit@5</button>
+        <button class="tab-line" data-bench="mode_b_mutual_harm">Mode B Residual</button>
+      </div>
+    </div>
+
+    <div class="fig-box">
+      <div class="fig-meta">
+        <div>
+          <h3 class="fig-title" id="bench-title"></h3>
+          <p class="fig-sub" id="bench-sub"></p>
+        </div>
+      </div>
+      <div class="lollipop-list" id="bench-bars"></div>
+      <p class="fig-footnote" id="bench-note"></p>
+    </div>
+  </div>
+</section>
+
+<!-- SPREAD 3: CLINICAL & VERTEBRATE DISCOVERY LEDGER -->
+<section class="band" id="ledger">
+  <div class="container">
+    <div class="bench-head">
+      <div>
+        <h2 class="mono-h2" style="margin-bottom:8px">External clinical &amp; evolutionary validation.</h2>
+        <p class="prose" style="margin:0">
+          Zero-shot recovery of published cancer-hotspot suppressors, antibiotic/antiviral resistance compensators, and co-evolved vertebrate rescues for human ClinVar pathogenic mutations.
+        </p>
+      </div>
+      <div class="tab-strip" id="clin-tabs">
+        <button class="tab-line active" data-clin="cpds">ClinVar Vertebrate CPDs (11)</button>
+        <button class="tab-line" data-clin="tp53">TP53 Cancer Hotspots (30)</button>
+        <button class="tab-line" data-clin="amr">TEM-1 &amp; HIV-1 1HPV (30)</button>
+      </div>
+    </div>
+
+    <div id="clin-content"></div>
+  </div>
+</section>
+
+<!-- SPREAD 4: CLI & COLOPHON -->
+<section class="band band-tint" id="run">
+  <div class="container cli-split">
+    <div class="term-box">
+      <div class="term-head">
+        <div class="term-tabs" id="code-tabs">
+          <button class="term-tab active" data-code="cli">CLI</button>
+          <button class="term-tab" data-code="sdk">Python SDK</button>
+          <button class="term-tab" data-code="gui">Local 3D Server</button>
+        </div>
+        <button class="term-copy" id="copy-code">Copy</button>
+      </div>
+      <pre class="term-code" id="code-block"></pre>
+    </div>
+
+    <div class="colophon-meta">
+      <h2 class="mono-h2" style="font-size:28px">Reproducible &amp; open-source.</h2>
+      <p>
+        SecondSite v2.1 runs zero-shot from any local <code>.pdb</code>/<code>.cif</code> or UniProt ID, exports portable all-atom 3D HTML reports, and passes <strong>47 automated unit tests</strong> (33 v0.1 archival + 14 v2.1).
+      </p>
+      <p>
+        <strong>Team Annex</strong> — Aparajeet Shadangi, Shubhashree Sahu, Samina Shaikh<br>
+        Center for Biotechnology, Siksha ‘O’ Anusandhan · Biotech Hackathon 2026 (DBT-ILS Bioincubator, BRIC-ILS).
+      </p>
+      <p style="font-size:12.5px;color:var(--ink-3)">
+        Claim boundary: retrospective benchmark validation, evolutionary comparative genomics, and structural hypotheses. Prospective unmeasured designs (e.g., TP53 Y220C + V147W) require wet-lab biophysical verification.
+      </p>
+    </div>
+  </div>
+</section>
+
+<footer class="site-foot">
+  <div class="container foot-row">
+    <span>Data: Olson 2014 · Tsuboyama MegaScale 2023 · ProteinGym v1.3 · AlphaFold DB · RCSB PDB · ProteinMPNN · UniProt · ClinVar · Ensembl</span>
+    <a class="mono" href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener">github.com/AparajeetS/SecondSite</a>
+  </div>
+</footer>
+
+<script src="structures_data.js"></script>
+<script src="benchmarks_data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
