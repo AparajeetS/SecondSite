@@ -3,213 +3,268 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>SecondSite v2.1 — Zero-Shot Compensatory Protein Rescue</title>
+  <title>SecondSite — Fixing Broken Proteins With a Second Mutation</title>
+  <meta name="description" content="SecondSite finds second-site rescue mutations directly from a protein's 3D structure—no wet-lab mutant library required.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site/styles.css">
   <script src="https://unpkg.com/three@0.160.0/build/three.min.js"></script>
 </head>
 <body>
 
-<!-- FULL-BLEED INTERACTIVE 3D MOLECULAR THEATER -->
-<section class="theater" id="theater">
-  <canvas id="theater-canvas"></canvas>
-  <div class="pin-layer" id="pin-layer"></div>
-
-  <header class="hud-top">
-    <div class="hud-brand">
-      <span class="hud-brand-name">SecondSite</span>
-      <span class="hud-brand-meta">v2.1 · Team Annex · Biotech Hackathon 2026</span>
-    </div>
-    <nav class="hud-nav">
-      <a href="#geometry">3D Geometry</a>
-      <a href="#benchmarks">104-Protein Data</a>
-      <a href="#ledger">Clinical &amp; Evolution</a>
-      <a href="#run">CLI / Code</a>
-      <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener">GitHub ↗</a>
+<header class="nav">
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <span>SecondSite</span>
+      <span class="logo-tag">v2.1</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#what">What It Does</a>
+      <a href="#why-3d">Why 3D Matters</a>
+      <a href="#results">Real Data</a>
+      <a href="#diseases">Diseases &amp; Nature</a>
+      <a href="#run">Run It</a>
+      <a class="nav-gh" href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener">GitHub</a>
     </nav>
-  </header>
-
-  <div class="hud-left">
-    <h1>Compensatory rescue in real 3D atomic space.</h1>
-    <p>
-      Given a damaging missense lesion, SecondSite finds a second substitution elsewhere in the same protein that restores folding or local pocket geometry—using zero wet-lab mutational scans.
-    </p>
-    <div class="sim-controls">
-      <button class="sim-btn active-rescue" id="btn-state-rescue">● Rescued State</button>
-      <button class="sim-btn" id="btn-state-broken">Broken Lesion</button>
-      <button class="sim-btn" id="btn-cam-pocket">Dive Into Pocket</button>
-      <button class="sim-btn" id="btn-toggle-spin">Pause Spin</button>
-    </div>
   </div>
+</header>
 
-  <aside class="hud-right">
-    <div class="hud-right-head">
-      <span class="hud-protein-name" id="hud-protein">Human p53 DNA-Binding Domain</span>
-      <span class="hud-uniprot" id="hud-uniprot">P04637</span>
-    </div>
-    <div class="hud-status-line is-rescued" id="hud-status"></div>
-    <p class="hud-blurb" id="hud-blurb"></p>
-    <div class="hud-legend">
-      <span><i class="dot" style="background:#e54834"></i>Lesion</span>
-      <span><i class="dot" style="background:#10a396"></i>2nd-Site Rescue</span>
-      <span><i class="dot" style="background:#d99726"></i>Locked Guardrail</span>
-    </div>
-  </aside>
-
-  <div class="hud-dock" id="protein-dock">
-    <button class="dock-item active" data-key="tp53_r249s">
-      <span class="dock-code">TP53 · R249S → H168R</span>
-      <span class="dock-sub">3.42 Å pocket mimic · #3 / 3,553</span>
-    </button>
-    <button class="dock-item" data-key="gb1_g41l">
-      <span class="dock-code">GB1 · G41L → V54G</span>
-      <span class="dock-sub">3.64 Å clash relief · #1 / 829</span>
-    </button>
-    <button class="dock-item" data-key="sod1_e101k">
-      <span class="dock-code">SOD1 · E101K → K24E</span>
-      <span class="dock-sub">7.70 Å ALS charge flip · q = 0.0013</span>
-    </button>
-    <button class="dock-item" data-key="tem1_g238s">
-      <span class="dock-code">TEM-1 · G238S → M182T</span>
-      <span class="dock-sub">15.5 Å global buffer · #1 / 4,807</span>
-    </button>
-  </div>
-</section>
-
-<!-- SPREAD 1: THE GEOMETRY INSIGHT + INTERACTIVE 3D Cα vs SIDECHAIN LAB -->
-<section class="band" id="geometry">
-  <div class="container spread">
-    <div>
-      <h2 class="mono-h2">Why our first model scored 0/11—and what fixed it.</h2>
-      <p class="prose">
-        In SecondSite v0.1, we trained gradient-boosted trees on ESM-2-150M embeddings and AlphaFold Cα distances across 520,316 GB1 double mutants. It matched single-mutant additivity on global rescues (48.1% Top-5), but collapsed to <strong>0/11 (0.0%)</strong> whenever both single mutations were individually harmful.
-      </p>
-      <p class="prose">
-        Two physical bugs caused the failure: <strong>global-epistasis target swamping</strong> (models spend all capacity re-learning universal stabilizers) and <strong>Cα blindness</strong> (two residues 6.5 Å apart on adjacent β-strands look identical at the backbone level whether their sidechains collide in the core or point 180° away into solvent).
-      </p>
-      <p class="prose">
-        SecondSite v2.1 splits the physics into <strong>Track 1</strong> (full-chain soluble ProteinMPNN global stability) and <strong>Track 2</strong> (strictly non-covalent sidechain heavy-atom steric/electrostatic complementation + bidirectional 3D conditional coupling), under automatic UniProt active-site, metal-ligand, and dimer-interface guardrails.
-      </p>
-
-      <div class="delta-strip">
-        <div>
-          <div class="delta-num bad">0 / 11</div>
-          <div class="delta-cap">v0.1 ESM-2-150M + Cα GBDT on strict mutual-harm GB1 (with wet-lab DMS labels)</div>
-        </div>
-        <div>
-          <div class="delta-num good">6 / 11</div>
-          <div class="delta-cap">v2.1 All-Atom Physics Rank #1 (54.5% Hit@1, 63.6% Top-10) using zero DMS labels</div>
-        </div>
-      </div>
-    </div>
-
-    <!-- INTERACTIVE 3D Cα vs SIDECHAIN MINI-LAB -->
-    <div class="minilab">
-      <div class="minilab-bar">
-        <span class="minilab-title">INTERACTIVE 3D · DRAG TO ROTATE β-SHEET</span>
-        <div class="minilab-toggles">
-          <button class="mini-btn active" id="ca-facing">Facing Core (3.64 Å)</button>
-          <button class="mini-btn" id="ca-opposite">Opposite Faces (180°)</button>
-        </div>
-      </div>
-      <canvas id="ca-canvas"></canvas>
-      <div class="minilab-foot">
-        <span id="ca-dist-readout">Cα–Cα: 6.5 Å · Sidechain d_sc: 3.64 Å → REAL POCKET CONTACT</span>
-        <span id="ca-verdict" style="color:#5eead4">Accepted by Track 2</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- SPREAD 2: 104-PROTEIN OUT-OF-CLUSTER BENCHMARK -->
-<section class="band band-tint" id="benchmarks">
-  <div class="container">
-    <div class="bench-head">
+<main>
+  <!-- HERO: CLEAN 2-COLUMN SPLIT (ZERO TEXT OVER THE 3D PROTEIN) -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
       <div>
-        <h2 class="mono-h2" style="margin-bottom:8px">104 deduplicated proteins, 47 homology clusters.</h2>
-        <p class="prose" style="margin:0">
-          Evaluated across Tsuboyama MegaScale (90 domains), ProteinGym v1.3 (13 domains), and GB1 (held out as the calibration cluster).
+        <div class="team-line">Team Annex · Biotech Hackathon 2026</div>
+        <h1 class="h1">When one mutation breaks a protein, find a second one that fixes it.</h1>
+        <p class="lead">
+          A single DNA typo can misfold a protein and cause diseases like cancer or ALS. Usually you can't just erase that mutation. <strong>SecondSite</strong> scans the protein's 3D atomic structure and predicts a <em>second mutation</em> elsewhere in the same protein that restores its shape and function—without running a single wet-lab screen first.
+        </p>
+        <div class="hero-btns">
+          <a href="#what" class="btn btn-teal">How It Works</a>
+          <a href="#results" class="btn btn-ghost">See Benchmark Data</a>
+        </div>
+        <div class="hero-facts">
+          <div>
+            <div class="fact-val">104</div>
+            <div class="fact-lbl">Unique proteins tested across 47 families</div>
+          </div>
+          <div>
+            <div class="fact-val">0</div>
+            <div class="fact-lbl">Wet-lab scans needed to make predictions</div>
+          </div>
+          <div>
+            <div class="fact-val">11</div>
+            <div class="fact-lbl">Human disease mutations matched to natural animal fixes</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DEDICATED, UNOBSTRUCTED 3D PROTEIN VIEWER -->
+      <div class="viewer-frame">
+        <div class="viewer-tabs" id="protein-dock">
+          <button class="v-tab active" data-key="tp53_r249s">
+            <span class="v-tab-name">TP53 R249S</span>
+            <span class="v-tab-sub">Cancer pocket</span>
+          </button>
+          <button class="v-tab" data-key="gb1_g41l">
+            <span class="v-tab-name">GB1 G41L</span>
+            <span class="v-tab-sub">Clash relief</span>
+          </button>
+          <button class="v-tab" data-key="sod1_e101k">
+            <span class="v-tab-name">SOD1 E101K</span>
+            <span class="v-tab-sub">ALS charge flip</span>
+          </button>
+          <button class="v-tab" data-key="tem1_g238s">
+            <span class="v-tab-name">TEM-1 G238S</span>
+            <span class="v-tab-sub">Global boost</span>
+          </button>
+        </div>
+
+        <div class="canvas-stage">
+          <canvas id="theater-canvas"></canvas>
+          <div class="pin-layer" id="pin-layer"></div>
+        </div>
+
+        <div class="viewer-controls">
+          <div class="ctrl-group">
+            <button class="ctrl-btn is-rescue" id="btn-state-rescue">Rescued</button>
+            <button class="ctrl-btn" id="btn-state-broken">Broken Lesion</button>
+          </div>
+          <div class="ctrl-group">
+            <button class="ctrl-btn" id="btn-cam-pocket">Zoom Pocket</button>
+            <button class="ctrl-btn" id="btn-toggle-spin">Pause Spin</button>
+          </div>
+        </div>
+
+        <div class="viewer-caption">
+          <div class="vc-top">
+            <h2 class="vc-title" id="hud-protein">Human p53 DNA-Binding Domain</h2>
+            <span class="vc-status rescued" id="hud-status"></span>
+          </div>
+          <p class="vc-text" id="hud-blurb"></p>
+          <div class="vc-legend">
+            <div class="legend-row">
+              <span><i class="dot" style="background:#ef5343"></i>Broken mutation</span>
+              <span><i class="dot" style="background:#18b8a8"></i>2nd-site rescue</span>
+              <span><i class="dot" style="background:#eab308"></i>Protected active/metal site</span>
+            </div>
+            <span>Drag to rotate · Scroll to zoom</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXPLAIN FROM SCRATCH -->
+  <section class="section" id="what">
+    <div class="wrap">
+      <h2 class="h2">What SecondSite actually does, from scratch.</h2>
+      <p class="lead">
+        Think of a protein like a tightly packed 3D clock. If one gear breaks (a mutation), the whole clock stops. Testing every possible replacement gear in a lab means making thousands of mutants. SecondSite finds the right second gear on a computer in seconds.
+      </p>
+
+      <div class="explain-grid">
+        <div class="explain-box">
+          <div class="explain-num">Step 1 · Input</div>
+          <h3>Give it any protein &amp; broken mutation</h3>
+          <p>Pass a local 3D structure file (<code>.pdb</code> / <code>.cif</code>) or just a UniProt ID like <code>P04637</code> (human p53). SecondSite fetches the AlphaFold 3D structure automatically.</p>
+        </div>
+
+        <div class="explain-box">
+          <div class="explain-num">Step 2 · Two Ways to Fix It</div>
+          <h3>Local 3D pocket fix + global stability</h3>
+          <p><strong>Track 2 (Local 3D):</strong> Checks atoms right next to the broken site to fill empty holes, relieve steric clashes, or fix broken charge pairs.<br><strong>Track 1 (Global):</strong> Uses ProteinMPNN to find distant mutations that stiffen the whole fold.</p>
+        </div>
+
+        <div class="explain-box">
+          <div class="explain-num">Step 3 · Safety Lock</div>
+          <h3>Never break the protein's real job</h3>
+          <p>Naive models often "stabilize" a protein by mutating its active site or binding surface—destroying its function. SecondSite automatically locks catalytic sites, metal ions (Zn²⁺), and binding interfaces.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY 3D ATOMIC GEOMETRY MATTERS (SECOND INTERACTIVE 3D LAB) -->
+  <section class="section" id="why-3d">
+    <div class="wrap two-col">
+      <div>
+        <h2 class="h2">Why our first version failed—and how 3D sidechains fixed it.</h2>
+        <p class="lead" style="font-size:15.5px">
+          Our first version (v0.1) used ESM-2 language-model features and backbone-only distances. On the hardest test—where <em>both</em> mutations are harmful on their own and only work together—it scored <strong>0 out of 11</strong>.
+        </p>
+        <p style="color:var(--text-2);font-size:15px;margin:0 0 14px">
+          Why? Looking only at the protein's backbone (Cα atoms) can't tell which direction two sidechains point. Two residues 6.5 Å apart on a β-sheet look identical at the backbone level whether their sidechains smash into each other in the core or point 180° away into water.
+        </p>
+        <p style="color:var(--text-2);font-size:15px;margin:0">
+          By switching to <strong>all-atom sidechain geometry</strong> (ignoring backbone peptide bonds and rejecting opposite-facing pairs), SecondSite jumped from 0/11 to <strong>6/11 ranked #1</strong>—using zero wet-lab training data.
+        </p>
+
+        <div class="compare-nums">
+          <div class="cnum-card">
+            <div class="cnum-val bad">0 / 11</div>
+            <div class="cnum-lbl">v0.1 (ESM-2 + backbone distance, trained on lab data)</div>
+          </div>
+          <div class="cnum-card">
+            <div class="cnum-val good">6 / 11</div>
+            <div class="cnum-lbl">v2.1 All-Atom Physics ranked #1 (zero lab data)</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="minilab">
+        <div class="minilab-head">
+          <span class="minilab-label">Interactive 3D · Drag to rotate</span>
+          <div class="ctrl-group">
+            <button class="ctrl-btn is-on" id="ca-facing">Facing Core (3.64 Å)</button>
+            <button class="ctrl-btn" id="ca-opposite">Opposite Faces (180°)</button>
+          </div>
+        </div>
+        <canvas id="ca-canvas"></canvas>
+        <div class="minilab-foot">
+          <span id="ca-dist-readout">Backbone: 6.5 Å · Sidechains: 3.64 Å (Real contact)</span>
+          <span id="ca-verdict" style="color:var(--teal)">Accepted</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL BENCHMARK DATA -->
+  <section class="section" id="results">
+    <div class="wrap">
+      <h2 class="h2">Tested on 104 real proteins.</h2>
+      <p class="lead">
+        We removed all duplicate datasets and grouped proteins into 47 distinct families (&lt;30% sequence identity), holding out GB1 completely from every out-of-cluster score.
+      </p>
+
+      <div class="tab-bar" id="bench-tabs">
+        <button class="tab-btn active" data-bench="gb1_mutual_harm">GB1 Mutual-Harm (0% → 54.5%)</button>
+        <button class="tab-btn" data-bench="ood_multisite_hit5">Whole-Protein 3D Search (50.2%)</button>
+        <button class="tab-btn" data-bench="ood_all_hit1">All 104 Proteins (Hit@1)</button>
+        <button class="tab-btn" data-bench="mode_b_mutual_harm">With Lab Data: Mode B (+16.9 pp)</button>
+      </div>
+
+      <div class="data-panel">
+        <h3 class="dp-title" id="bench-title"></h3>
+        <p class="dp-sub" id="bench-sub"></p>
+        <div class="bar-list" id="bench-bars"></div>
+        <div class="dp-note" id="bench-note"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REAL DISEASES & EVOLUTION -->
+  <section class="section" id="diseases">
+    <div class="wrap">
+      <h2 class="h2">Real human diseases &amp; evolution's own fixes.</h2>
+      <p class="lead">
+        Without seeing any lab measurements from these proteins, SecondSite recovers known cancer and drug-resistance rescues—and finds 11 human disease mutations that healthy animals already carry because evolution added the exact 3D partner mutation.
+      </p>
+
+      <div class="tab-bar" id="clin-tabs">
+        <button class="tab-btn active" data-clin="cpds">11 Animal-Fixed Human Diseases (ClinVar)</button>
+        <button class="tab-btn" data-clin="tp53">Human p53 Cancer Hotspots (30 pairs)</button>
+        <button class="tab-btn" data-clin="amr">TEM-1 &amp; HIV-1 Drug Resistance (30 pairs)</button>
+      </div>
+
+      <div class="data-panel" id="clin-content"></div>
+    </div>
+  </section>
+
+  <!-- RUN IT YOURSELF -->
+  <section class="section" id="run">
+    <div class="wrap two-col" style="align-items:start">
+      <div>
+        <h2 class="h2">Open-source &amp; ready to run.</h2>
+        <p class="lead" style="font-size:15.5px">
+          SecondSite installs as a standard Python package with a CLI, Python SDK, and local 3D web interface—verified by 47 automated unit tests.
+        </p>
+        <p style="font-size:14px;color:var(--text-3);margin:0">
+          <strong>Team Annex:</strong> Aparajeet Shadangi, Shubhashree Sahu, Samina Shaikh<br>
+          Center for Biotechnology, Siksha ‘O’ Anusandhan · Biotech Hackathon 2026 (DBT-ILS Bioincubator, BRIC-ILS).
         </p>
       </div>
-      <div class="tab-strip" id="bench-tabs">
-        <button class="tab-line active" data-bench="gb1_mutual_harm">GB1 Mutual-Harm</button>
-        <button class="tab-line" data-bench="ood_all_hit1">104-Protein OOD Hit@1</button>
-        <button class="tab-line" data-bench="ood_multisite_hit5">Multi-Site 3D Hit@5</button>
-        <button class="tab-line" data-bench="mode_b_mutual_harm">Mode B Residual</button>
-      </div>
-    </div>
 
-    <div class="fig-box">
-      <div class="fig-meta">
-        <div>
-          <h3 class="fig-title" id="bench-title"></h3>
-          <p class="fig-sub" id="bench-sub"></p>
+      <div class="code-box">
+        <div class="code-head">
+          <div class="code-tabs" id="code-tabs">
+            <button class="code-tab active" data-code="cli">CLI</button>
+            <button class="code-tab" data-code="sdk">Python SDK</button>
+            <button class="code-tab" data-code="gui">Local 3D App</button>
+          </div>
+          <button class="ctrl-btn" id="copy-code" style="padding:3px 10px">Copy</button>
         </div>
-      </div>
-      <div class="lollipop-list" id="bench-bars"></div>
-      <p class="fig-footnote" id="bench-note"></p>
-    </div>
-  </div>
-</section>
-
-<!-- SPREAD 3: CLINICAL & VERTEBRATE DISCOVERY LEDGER -->
-<section class="band" id="ledger">
-  <div class="container">
-    <div class="bench-head">
-      <div>
-        <h2 class="mono-h2" style="margin-bottom:8px">External clinical &amp; evolutionary validation.</h2>
-        <p class="prose" style="margin:0">
-          Zero-shot recovery of published cancer-hotspot suppressors, antibiotic/antiviral resistance compensators, and co-evolved vertebrate rescues for human ClinVar pathogenic mutations.
-        </p>
-      </div>
-      <div class="tab-strip" id="clin-tabs">
-        <button class="tab-line active" data-clin="cpds">ClinVar Vertebrate CPDs (11)</button>
-        <button class="tab-line" data-clin="tp53">TP53 Cancer Hotspots (30)</button>
-        <button class="tab-line" data-clin="amr">TEM-1 &amp; HIV-1 1HPV (30)</button>
+        <pre class="code-body" id="code-block"></pre>
       </div>
     </div>
+  </section>
+</main>
 
-    <div id="clin-content"></div>
-  </div>
-</section>
-
-<!-- SPREAD 4: CLI & COLOPHON -->
-<section class="band band-tint" id="run">
-  <div class="container cli-split">
-    <div class="term-box">
-      <div class="term-head">
-        <div class="term-tabs" id="code-tabs">
-          <button class="term-tab active" data-code="cli">CLI</button>
-          <button class="term-tab" data-code="sdk">Python SDK</button>
-          <button class="term-tab" data-code="gui">Local 3D Server</button>
-        </div>
-        <button class="term-copy" id="copy-code">Copy</button>
-      </div>
-      <pre class="term-code" id="code-block"></pre>
-    </div>
-
-    <div class="colophon-meta">
-      <h2 class="mono-h2" style="font-size:28px">Reproducible &amp; open-source.</h2>
-      <p>
-        SecondSite v2.1 runs zero-shot from any local <code>.pdb</code>/<code>.cif</code> or UniProt ID, exports portable all-atom 3D HTML reports, and passes <strong>47 automated unit tests</strong> (33 v0.1 archival + 14 v2.1).
-      </p>
-      <p>
-        <strong>Team Annex</strong> — Aparajeet Shadangi, Shubhashree Sahu, Samina Shaikh<br>
-        Center for Biotechnology, Siksha ‘O’ Anusandhan · Biotech Hackathon 2026 (DBT-ILS Bioincubator, BRIC-ILS).
-      </p>
-      <p style="font-size:12.5px;color:var(--ink-3)">
-        Claim boundary: retrospective benchmark validation, evolutionary comparative genomics, and structural hypotheses. Prospective unmeasured designs (e.g., TP53 Y220C + V147W) require wet-lab biophysical verification.
-      </p>
-    </div>
-  </div>
-</section>
-
-<footer class="site-foot">
-  <div class="container foot-row">
+<footer>
+  <div class="wrap foot-grid">
     <span>Data: Olson 2014 · Tsuboyama MegaScale 2023 · ProteinGym v1.3 · AlphaFold DB · RCSB PDB · ProteinMPNN · UniProt · ClinVar · Ensembl</span>
-    <a class="mono" href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener">github.com/AparajeetS/SecondSite</a>
+    <span>Prospective unmeasured mutations require wet-lab verification · <a href="https://github.com/AparajeetS/SecondSite" target="_blank" rel="noopener">github.com/AparajeetS/SecondSite</a></span>
   </div>
 </footer>
 
