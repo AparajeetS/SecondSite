@@ -251,11 +251,11 @@ a:hover {
   line-height: 1.4;
 }
 
-/* Dedicated 3D Viewer Frame (Unobstructed!) */
+/* Dedicated 3D Viewer Frame (Unobstructed, flat architectural edges) */
 .viewer-frame {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 2px;
   overflow: hidden;
 }
 
@@ -306,11 +306,11 @@ a:hover {
   margin-top: 2px;
 }
 
-/* Pure 3D Canvas Area — No big text inside */
+/* Pure 3D Canvas Area — Flat obsidian microscopy background (zero gradients) */
 .canvas-stage {
   position: relative;
   height: 410px;
-  background: radial-gradient(circle at 50% 45%, #131c24 0%, #090c10 100%);
+  background: #090b0e;
   overflow: hidden;
 }
 
@@ -481,10 +481,9 @@ a:hover {
 }
 
 .explain-box {
-  background: var(--bg-elev);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 22px;
+  background: transparent;
+  border-top: 1px solid var(--border-hi);
+  padding: 20px 18px 8px 0;
 }
 
 .explain-num {
@@ -550,7 +549,7 @@ a:hover {
 .minilab {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 2px;
   overflow: hidden;
 }
 
@@ -630,7 +629,7 @@ a:hover {
 .data-panel {
   background: var(--bg-elev);
   border: 1px solid var(--border);
-  border-radius: 12px;
+  border-radius: 2px;
   padding: 24px;
 }
 
